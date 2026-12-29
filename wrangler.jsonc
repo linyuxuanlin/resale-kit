@@ -1,0 +1,1 @@
+{"name":"resale-kit","compatibility_date":"2026-12-29","assets":{"directory":"./dist","html_handling":"auto-trailing-slash","not_found_handling":"none"},"routes":[{"pattern":"resale-kit.wiki-power.com","custom_domain":true}],"workers_dev":false,"preview_urls":false}

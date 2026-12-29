@@ -1,0 +1,9 @@
+node_modules/
+dist/
+playwright-output/
+reports/
+*.log
+.env*
+.DS_Store
+dist-core/
+.wrangler/

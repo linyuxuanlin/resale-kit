@@ -1,0 +1,36 @@
+{
+  "name": "resale-kit",
+  "version": "0.1.0",
+  "description": "Local-first fact-confirmed bilingual second-hand listing drafts and honest photo preparation",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:core": "vite build --mode core",
+    "build": "vite build && vite build --mode core && cp dist-core/resale-kit-offline.js dist/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  },
+  "type": "module",
+  "bin": {
+    "resale-kit": "bin/resale-kit.mjs",
+    "resale-kit-mcp": "bin/mcp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/core.mjs",
+    "./offline": "./src/offline.mjs",
+    "./photo-node": "./src/photo-node.mjs"
+  }
+}

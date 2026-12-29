@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e5dfd3"/><stop offset="1" stop-color="#b5a793"/></linearGradient>
+<linearGradient id="body" x2="0" y2="1"><stop stop-color="#5d5c56"/><stop offset="1" stop-color="#252724"/></linearGradient>
+<radialGradient id="glass"><stop stop-color="#426568"/><stop offset=".65" stop-color="#152d33"/><stop offset="1" stop-color="#101618"/></radialGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#a1a19b" opacity=".25"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<ellipse cx="600" cy="627" rx="380" ry="54" fill="#302e2b" opacity=".35" filter="url(#shadow)"/>
+<rect x="234" y="248" width="738" height="350" rx="48" fill="#232723"/>
+<rect x="250" y="222" width="702" height="335" rx="40" fill="url(#body)" stroke="#151916" stroke-width="5"/>
+<rect x="250" y="290" width="145" height="253" rx="32" fill="#252821"/><rect x="250" y="290" width="145" height="253" rx="32" fill="url(#grain)"/>
+<path d="M485 222l58-67h178l57 67z" fill="#62625b" stroke="#282c28" stroke-width="4"/>
+<rect x="568" y="174" width="121" height="27" rx="4" fill="#171a17"/>
+<rect x="807" y="190" width="124" height="42" rx="14" fill="#373934" stroke="#171a17" stroke-width="3"/>
+<path d="M820 196v28m14-28v28m14-28v28m14-28v28m14-28v28m14-28v28m14-28v28" stroke="#71736b" stroke-width="3"/>
+<circle cx="650" cy="415" r="205" fill="#151a16" stroke="#73756d" stroke-width="8"/>
+<circle cx="650" cy="415" r="174" fill="#282c28" stroke="#0c110e" stroke-width="24"/>
+<circle cx="650" cy="415" r="128" fill="url(#glass)" stroke="#555f59" stroke-width="10"/>
+<circle cx="650" cy="415" r="69" fill="#142628"/><ellipse cx="612" cy="368" rx="43" ry="17" fill="#b2dfd4" opacity=".33" transform="rotate(-37 612 368)"/>
+<circle cx="650" cy="415" r="158" fill="none" stroke="#a7aaa1" stroke-width="3" stroke-dasharray="2 9"/>
+<circle cx="836" cy="261" r="18" fill="#292e29" stroke="#92918a" stroke-width="3"/>
+<text x="284" y="264" fill="#deddd2" font-family="sans-serif" font-size="26" font-weight="bold">DEMO</text>
+<path d="M307 252l32-7m-28 12l16-3" stroke="#e5c9b0" stroke-width="3" stroke-linecap="round"/>
+<text x="40" y="747" fill="#42443d" font-family="sans-serif" font-size="22" letter-spacing="2">ORIGINAL SYNTHETIC ILLUSTRATION · NOT A REAL PRODUCT PHOTO</text>
+</svg>
