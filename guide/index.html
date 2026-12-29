@@ -1,5 +1,72 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Resale Kit 使用指南 · 真实二手商品照片与双语草稿</title><meta name="description" content="Resale Kit 本地商品草稿、传统照片调整、CLI 与 MCP 使用方法和限制。"><link rel="canonical" href="https://resale-kit.wiki-power.com/guide/"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/style.css"></head><body><header class="mast"><a class="brand" href="/"> <span class="mark">↗</span> ResaleKit</a><nav><a href="/">返回工作台</a><a href="https://github.com/linyuxuanlin/resale-kit">GitHub ↗</a></nav></header><main><section class="intro"><div><p class="eyebrow">FIELD NOTES / GUIDE</p><h1>真实，是最好的卖点。</h1><p>Resale Kit 是本地商品准备工具，不是市场估价或自动发布服务。</p></div></section><article class="panel" style="max-width:850px;margin-top:20px"><h2>01 · 确认事实</h2><p>选择类别；填写品牌、型号、成色、规格、测试和配件。只有勾选为确认的事实才进入草稿。未测试的功能应明确标为未测试；已知瑕疵不能省略。中英文表述由卖家提供，缺少译文时保留原文。</p><h2>02 · 使用真实照片</h2><p>相机原图仅保留在当前页面内存中；重新载入页面即丢失。JPEG、PNG、WebP 每张最大 25 MB，24 MP。支持旋转、有限全局亮度、明确确认后裁切；裁切保留至少 60% 像素。导出 JPEG 或 PNG 和含 SHA-256 的处理记录。原图不会覆盖。导出移除嵌入元数据，但您仍须检查画面内可见的身份信息、序列号和联系方式。</p><h2>03 · 审核后自行发布</h2><p>复制中英文标题和正文，或导出 JSON/Markdown。完成草稿不等于通过审核。核实商品、瑕疵、配件和标价；用户记录的可比商品只按同币种汇总，不提供自动估价。工具不访问平台，不发帖。</p><h2>CLI 与 MCP</h2><p>Node.js 22+。开源仓库包含完整接口、测试与本地运行说明。</p><pre style="white-space:pre-wrap">git clone https://github.com/linyuxuanlin/resale-kit.git
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resale Kit 使用指南 · 真实二手商品照片与双语草稿</title>
+    <meta
+      name="description"
+      content="Resale Kit 本地商品草稿、传统照片调整、CLI 与 MCP 使用方法和限制。"
+    />
+    <link rel="canonical" href="https://resale-kit.wiki-power.com/guide/" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="/"> <img src="/favicon.svg" width="33" height="33" alt="" />Resale Kit</a>
+      <nav>
+        <a href="/">返回工作台</a><a href="https://github.com/linyuxuanlin/resale-kit">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="guide">
+      <section class="intro">
+        <div>
+          <h1>使用指南</h1>
+          <p>Resale Kit 在本机整理实物照片和商品信息，生成双语草稿。</p>
+        </div>
+      </section>
+      <article class="panel">
+        <h2>01 · 使用真实照片</h2>
+        <p>
+          每次最多导入 12
+          张照片。原图只保留在当前页面的内存中，刷新页面后需重新导入。点击照片可查看原始尺寸，生成副本后可与原图对照。JPEG、PNG、WebP
+          每张最大 25 MB，24 MP。支持旋转、有限全局亮度、明确确认后裁切。裁切保留至少 60% 像素。导出 JPEG
+          或 PNG 和含 SHA-256
+          的处理记录。原图不会覆盖。导出移除嵌入元数据，但您仍须检查画面内可见的身份信息、序列号和联系方式。
+        </p>
+        <h2>02 · 确认事实</h2>
+        <p>
+          选择类别。填写品牌、型号、成色、规格、测试和配件。只有勾选为确认的事实才进入草稿。未测试的功能应明确标为未测试。已知瑕疵不能省略。中英文表述由卖家提供，缺少译文时保留原文。
+        </p>
+        <h2>03 · 审核后自行发布</h2>
+        <p>
+          复制中英文标题和正文，或导出
+          JSON/Markdown。展开审核清单，点选待核对项或遗漏项可返回对应的输入区。请逐项核实商品、瑕疵、配件和标价。用户记录的可比商品只按同币种汇总，不提供自动估价。工具不访问平台，不发帖。
+        </p>
+        <h2>CLI 与 MCP</h2>
+        <p>Node.js 22+。开源仓库包含完整接口、测试与本地运行说明。</p>
+        <pre style="white-space: pre-wrap">
+git clone https://github.com/linyuxuanlin/resale-kit.git
 cd resale-kit
 npm ci
 npm test
-node bin/resale-kit.mjs --help</pre><p>具体命令与 MCP 设置见 <a href="https://github.com/linyuxuanlin/resale-kit#readme">README ↗</a>。机器可读资源：<a href="/ai-tool.json">工具描述</a>、<a href="/facts.schema.json">事实 schema</a>、<a href="/llms.txt">llms.txt</a>。</p><h2>隐私与许可</h2><p>没有账户、跟踪、图像上传或外部生成模型。用户输入仅在当前页面内存中；仅主动导出时保存文件。演示相机是原创合成插画，非真实商品。软件 MIT 许可，见仓库。</p></article><footer><a href="/">返回工作台 ↗</a><span>RESALE KIT / HONEST OBJECTS</span></footer></main></body></html>
+node bin/resale-kit.mjs --help</pre
+        >
+        <p>
+          具体命令与 MCP 设置见
+          <a href="https://github.com/linyuxuanlin/resale-kit#readme">README ↗</a>。机器可读资源：<a
+            href="/ai-tool.json"
+            >工具描述</a
+          >、<a href="/facts.schema.json">事实 schema</a>、<a href="/llms.txt">llms.txt</a>。
+        </p>
+        <h2>隐私与许可</h2>
+        <p>
+          没有账户、跟踪、图像上传或外部生成模型。用户输入仅在当前页面内存中。仅主动导出时保存文件。演示相机是原创合成插画，非真实商品。软件
+          MIT 许可，见仓库。
+        </p>
+      </article>
+      <footer><a href="/">返回工作台 ↗</a><span>Resale Kit</span></footer>
+    </main>
+  </body>
+</html>
