@@ -1,4 +1,3 @@
-import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -7,6 +6,10 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 export async function processPhoto(input,opts={}){
  if(!(input instanceof Uint8Array)||input.length<1||input.length>PHOTO_MAX_BYTES)throw Error('Photo must be 25 MB or less.');
  const original=Buffer.from(input);let metadata;
+ // Keep native loading out of text tools. Loader diagnostics can contain local paths.
+ const {default:sharp}=await import('sharp').catch(()=>{
+  throw Error('Photo processing unavailable. Use Node.js with native addons enabled and install sharp with npm ci --include=optional.');
+ });
  try{metadata=await sharp(original,{limitInputPixels:PHOTO_MAX_PIXELS,failOn:'error'}).metadata()}catch(e){throw Error('Unreadable/oversized photo: '+e.message)}
  if(!['jpeg','png','webp'].includes(metadata.format)||metadata.pages>1)throw Error('Choose a single JPEG, PNG or WebP photograph.');
  validateDimensions(metadata.width,metadata.height);

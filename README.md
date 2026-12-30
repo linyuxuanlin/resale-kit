@@ -8,16 +8,21 @@ Open https://resale-kit.wiki-power.com/ or run `npm ci && npm run build && npm e
 
 ## Local command line
 
-Node.js 22 and npm. From the project:
+Use Node.js 22+ from the root of your local Resale Kit checkout. Text drafts, MCP startup and tool discovery run directly from source without an npm install, even with native addons disabled.
 
 ```sh
-npm ci
 node bin/resale-kit.mjs draft public/demo-facts.json
-node bin/resale-kit.mjs draft your-confirmed-facts.json --format md --output draft.md
-node bin/resale-kit.mjs photo original.jpg prepared.jpg --manifest edits.json
+node --no-addons bin/resale-kit.mjs draft public/demo-facts.json --format md
 ```
 
-The demo is fictional and explicitly labeled. It is not an item for sale. All outputs are created as new files; existing files are never overwritten. Input images remain unchanged.
+For Node photo processing and the full test suite, install the locked dependencies in the checkout and run with native addons enabled. `sharp` is a regular npm dependency. Its platform binaries are optional dependencies, so keep them enabled during installation.
+
+```sh
+npm ci --include=optional
+node bin/resale-kit.mjs photo public/demo-camera.jpg prepared.jpg --manifest edits.json
+```
+
+The demo facts and image are synthetic and for testing only. Use seller-confirmed facts and authorized original photos for real drafts. Choose new output filenames each time. Existing files and input images are preserved.
 
 ## Confirm facts, don't guess
 
@@ -50,12 +55,16 @@ npm run build:core creates dist-core/resale-kit-offline.js, an ES module exposin
 
 ## MCP (local only)
 
+Replace `/absolute/path/to/resale-kit` in your MCP client configuration (or a private local copy of [the tool descriptor](public/ai-tool.json)) with the absolute path to your checkout. Do not edit the tracked public descriptor or publish a local path. A relative script path can launch a different project from the client's working directory.
+
 ```json
 {"command":"node","args":["/absolute/path/to/resale-kit/bin/mcp.mjs"]}
 ```
 
-- create_listing_draft: accepts {facts} using facts.schema.json. Returns a structured draft and review checklist.
-- prepare_listing_photo: accepts absolute local input/output paths and optional rotate/brightness/format/crop options. Reads only the specified authorized photo; output path must be new. Returns an adjustment manifest.
+Check that `initialize` returns `serverInfo.name` equal to `resale-kit`. Both tools remain listed when native addons are unavailable.
+
+- `create_listing_draft` takes a `facts` object matching `public/facts.schema.json`. To try the demo, pass the parsed contents of `public/demo-facts.json` as `facts`. The result includes a draft and review checklist.
+- `prepare_listing_photo` takes absolute local `input` and `output` paths and an optional `options` object. Use an authorized photo and a new output path. If `sharp` cannot load, the call returns `isError: true` without writing a file. Drafts still work in the same session.
 
 No accounts, marketplace integrations, AI API, photo uploads or automatic posting.
 
