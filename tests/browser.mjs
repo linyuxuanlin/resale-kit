@@ -1,34 +1,38 @@
-const { chromium } = await import(process.env.PW_PATH || 'playwright');
+import { base, openBrowser, isStaticFavicon } from './browser-context.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const base = process.env.TEST_URL || 'http://127.0.0.1:18768/',
-  out = process.env.SCREENSHOT_DIR || 'playwright-output';
+const out = process.env.SCREENSHOT_DIR || 'playwright-output';
 fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({
-  headless: true,
-  args: process.env.TEST_PROXY ? ['--proxy-server=' + process.env.TEST_PROXY] : [],
-  executablePath:
-    process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-});
-try {
-  for (const w of [1440, 768, 390, 320]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: 900 }, acceptDownloads: true }),
-      p = await ctx.newPage();
+for (const w of [1440, 768, 390, 320]) {
+  const { browser: b, page: p } = await openBrowser(w);
+  try {
     let errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
     await p.goto(base);
+    const requests = [];
+    p.on('request', (r) => { if (!isStaticFavicon(r)) requests.push(r.url()); });
     const checkWidth = async () => {
-      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(
+        await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
     };
     await checkWidth();
-    assert.match(await p.locator('#review-count').innerText(), /6 项待核对/);
+    assert.equal(await p.locator('#category').inputValue(), '');
+    assert.ok(await p.locator('#draft-start').isVisible());
+    assert.ok(await p.locator('#save-md').isDisabled());
     assert.equal(await p.locator('#empty').isVisible(), true);
     assert.equal(await p.locator('#original').isVisible(), false);
     await p.screenshot({ path: path.join(out, `home-${w}.png`) });
     await p.locator('#demo').click();
-    await p.waitForFunction(() => document.querySelector('#mode').textContent.includes('SYNTHETIC'));
+    await p.waitForFunction(() =>
+      document.querySelector('#mode').textContent.includes('SYNTHETIC'),
+    );
     await p.waitForFunction(() => document.querySelector('#photo-tools').hidden === false);
     await p.locator('#original').evaluate((img) => img.decode());
     await checkWidth();
@@ -40,8 +44,6 @@ try {
     assert.match(await p.locator('#grade-hint').textContent(), /使用痕迹/);
     assert.match(await p.locator('#description').innerText(), /划痕/);
     await p.screenshot({ path: path.join(out, `demo-${w}.png`) });
-    let requests = [];
-    p.on('request', (r) => requests.push(r.url()));
     await p.locator('#open-original').click();
     await p.locator('#zoom').click();
     assert.equal(await p.locator('#viewer img.actual').isVisible(), true);
@@ -114,19 +116,28 @@ try {
     assert.equal(await p.locator('#prepared').isVisible(), false);
     await p.locator('#prepare').click();
     await p.waitForFunction(() =>
-      document.querySelector('#photo-status').textContent.includes('Crop requires'),
+      document.querySelector('#photo-status').textContent === '请确认裁切后瑕疵及随附物品仍可见。',
     );
-    assert.deepEqual(requests.filter((x) => !x.startsWith('blob:')), []);
+    assert.deepEqual(
+      requests.filter((x) => !x.startsWith('blob:')),
+      [],
+    );
+    p.once('dialog', dialog => dialog.accept());
     await p.locator('#reset').click();
     assert.equal(await p.locator('#photo-tools').isVisible(), false);
     assert.equal(await p.locator('#empty').isVisible(), true);
     assert.equal(await p.locator('#draft .synthetic').isVisible(), false);
     assert.doesNotMatch(await p.locator('#description').innerText(), /scratch/);
+    await p.locator('#category').selectOption('camera');
+    assert.match(await p.locator('#review-count').innerText(), /6 项待核对/);
     await p.locator('#photo-file').setInputFiles('public/demo-camera.jpg');
     await p.waitForFunction(() => !document.querySelector('#photo-tools').hidden);
     await p.locator('#prepare').click();
     await p.waitForFunction(() => !document.querySelector('#save-photo').disabled);
-    await p.locator('#identity .fact input[type=text]').first().fill('<img src=x onerror=alert(1)>');
+    await p
+      .locator('#identity .fact input[type=text]')
+      .first()
+      .fill('<img src=x onerror=alert(1)>');
     await p.locator('#identity .fact input[type=checkbox]').first().check();
     assert.match(await p.locator('#title').innerText(), /<img/);
     assert.equal(await p.locator('#title img').count(), 0);
@@ -134,6 +145,8 @@ try {
     assert.doesNotMatch(await p.locator('#title').innerText(), /Unconfirmed/);
     await p.locator('#pricing > summary').click();
     await p.locator('[data-add=market]').click();
+    assert.deepEqual(JSON.parse(await download('#save-json')).facts.market, []);
+    await p.locator('#market [type=number]').fill('10');
     assert.equal(await p.locator('#save-json').isDisabled(), true);
     await checkWidth();
     await p.locator('#market .row-head button').click();
@@ -145,8 +158,7 @@ try {
     );
     assert.deepEqual(errors, []);
     console.log('PASS browser', w);
-    await ctx.close();
+  } finally {
+    await b.close();
   }
-} finally {
-  await b.close();
 }

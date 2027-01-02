@@ -9,8 +9,12 @@
       content="本地整理二手相机、手机和电子设备的已确认事实与真实照片，生成中英双语商品草稿。无上传、无自动发布。"
     />
     <link rel="canonical" href="https://resale-kit.wiki-power.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://resale-kit.wiki-power.com/" />
+    <link rel="alternate" hreflang="en" href="https://resale-kit.wiki-power.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://resale-kit.wiki-power.com/" />
     <meta name="theme-color" content="#f1f4f8" />
     <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -80,18 +84,19 @@
           · 照片不上传</span
         ></span
       >
-      <nav>
+      <nav aria-label="导航">
         <a href="/guide/" target="_blank" rel="noopener"
           ><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg> 使用指南</a
         ><a href="https://github.com/linyuxuanlin/resale-kit" target="_blank" rel="noopener"
           >GitHub ↗</a
         >
+        <a href="/en/" hreflang="en" lang="en" title="打开新的英文工作台">English</a>
       </nav>
     </header>
     <main>
       <section class="intro">
         <h1>二手商品工作台</h1>
-        <div class="actions">
+        <div class="actions" hidden>
           <button id="demo">
             <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> 载入演示
           </button>
@@ -99,9 +104,9 @@
             <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg> <span>清空</span>
           </button>
         </div>
-        <p id="mode" role="status">对照实物确认商品信息，生成中英文刊登草稿。</p>
+        <p id="mode" role="status">对照实物确认商品信息，生成中英文刊登草稿。切换页面或刷新后需重新填写。</p>
       </section>
-      <nav class="steps" aria-label="跳转到工作区">
+      <nav hidden class="steps" aria-label="跳转到工作区">
         <a href="#photos" aria-current="location"
           ><svg class="icon" aria-hidden="true"><use href="#i-camera" /></svg> 照片
           <span id="photo-total"></span
@@ -114,7 +119,7 @@
           <span id="pending"></span
         ></a>
       </nav>
-      <div class="workspace">
+      <div class="workspace" hidden>
         <section class="panel photos" id="photos" tabindex="-1">
           <div class="panel-head">
             <h2>
@@ -165,6 +170,7 @@
               </div>
             </div>
           </div>
+          <div id="import-status" class="hint" role="status"></div>
           <div id="file-error" role="alert"></div>
           <div id="photo-tools" hidden>
             <h3>调整副本</h3>
@@ -191,6 +197,7 @@
               <summary>裁切（可选）</summary>
               <p class="hint">以旋转后图像像素为准，至少保留 60% 面积。</p>
               <label class="check"><input id="crop" type="checkbox" /> 启用裁切</label>
+              <p id="crop-size" class="hint" role="status"></p>
               <div class="pair">
                 <label>左<input id="left" type="number" min="0" value="0" /></label
                 ><label>上<input id="top" type="number" min="0" value="0" /></label
@@ -244,9 +251,9 @@
             </h2>
             <span id="fact-count"></span>
           </div>
-          <form id="facts-form" autocomplete="off">
-            <p class="hint">仅勾选已核实的信息。修改后需重新确认。</p>
-            <label>商品类别<select id="category"></select></label>
+          <form id="facts-form" autocomplete="off" novalidate>
+            <p class="hint">先选择类别，再勾选已核实的信息。修改原文会清除对应译文，需重新确认。</p>
+            <label>商品类别<select id="category" required></select></label>
             <div id="identity" class="pair"></div>
             <div id="grade">
               <label>成色<select id="condition" aria-describedby="grade-hint"></select></label>
@@ -330,6 +337,11 @@
             </div>
           </div>
           <p class="synthetic" hidden>虚构演示 · 非真实商品 / SYNTHETIC</p>
+          <div id="draft-start">
+            <b>先选择商品类别</b>
+            <p>中英文草稿将在这里显示。请对照实物逐项确认，复制前分别核对两种语言的内容。</p>
+            <button id="choose-category">选择商品类别</button>
+          </div>
           <div id="draft-error" role="alert" hidden></div>
           <details id="review">
             <summary>
@@ -380,7 +392,7 @@
         ><a href="/guide/" target="_blank" rel="noopener">使用指南、CLI 与 MCP ↗</a>
       </footer>
     </main>
-    <dialog id="viewer">
+    <dialog id="viewer" aria-labelledby="viewer-label">
       <form method="dialog">
         <strong id="viewer-label"></strong><button type="button" id="zoom">原始尺寸</button
         ><button>关闭</button>

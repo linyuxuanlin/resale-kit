@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resale Kit guide · Photos, confirmed facts, CLI and MCP</title>
+    <meta
+      name="description"
+      content="Learn to check a used device, preserve photo evidence, confirm facts and export bilingual drafts locally with Resale Kit, the CLI or MCP."
+    />
+    <link rel="canonical" href="https://resale-kit.wiki-power.com/en/guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://resale-kit.wiki-power.com/guide/" />
+    <link rel="alternate" hreflang="en" href="https://resale-kit.wiki-power.com/en/guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://resale-kit.wiki-power.com/guide/" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/english.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="/en/"
+        ><img src="/favicon.svg" alt="" width="32" height="32" />Resale Kit</a
+      >
+      <nav aria-label="Workspace and language">
+        <a href="/en/">Workspace</a><a href="/guide/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </header>
+    <main class="guide">
+      <div class="intro">
+        <div>
+          <h1>Seller’s guide</h1>
+          <p>Prepare a listing a buyer can check against the item.</p>
+        </div>
+      </div>
+      <nav aria-label="Contents">
+        <a href="#photos">Photos</a><a href="#facts">Facts</a><a href="#draft">Review</a
+        ><a href="#cli">CLI &amp; MCP</a>
+      </nav>
+      <article>
+        <p>
+          Open the <a href="/en/">listing workspace</a> with JavaScript enabled. Try the synthetic
+          camera demo to see how an unchecked price and an unverified specification stay out of a
+          listing. Copies made from the demo JPEG have a visible synthetic label, even after
+          cropping. Clear the demo before starting your own draft.
+        </p>
+        <p>
+          <strong>Keep a local copy.</strong> The workspace keeps entries and photos in this page’s
+          memory. Save your work before clearing, refreshing or switching interface languages. There
+          is no account, upload, tracking or automatic posting. The guide works without JavaScript.
+        </p>
+        <h2 id="photos"><span>01</span>Keep the evidence</h2>
+        <p>
+          Choose up to 12 original JPEG, PNG or WebP files, each up to 25 MB and 24 megapixels. Use
+          photos you have permission to share. Large files need memory to decode, so work in smaller
+          batches when necessary.
+        </p>
+        <ol>
+          <li>
+            Show the item from all sides. Photograph wear up close, the model marking and everything
+            included. Keep faces, addresses and serial numbers out of the shot.
+          </li>
+          <li>
+            Choose a thumbnail and open the original at actual size. Use “What this shows” to track
+            the shots you have. These optional tags stay in the workspace and never confirm a fact.
+          </li>
+          <li>
+            Prepare each copy separately. Rotate in quarter turns and keep global brightness between
+            0.85 and 1.15. For a crop, enter the left and top offsets, width and height in pixels
+            after rotation. Retain at least 60% of the area. Confirm that every defect and included
+            item remains visible.
+          </li>
+          <li>
+            Compare the copy with the original. If anything is obscured, use the full image. Avoid
+            retouching or reconstructing damage. If sensitive information is visible, choose another
+            real photo.
+          </li>
+        </ol>
+        <p>
+          Save the JPEG or PNG copy and its JSON edit log. Compare the SHA-256 hashes in the log
+          with the original and copy to check file integrity. Copies strip embedded metadata. The
+          original download retains the original bytes, including any private metadata. Visible
+          information remains in the picture.
+        </p>
+        <h2 id="facts"><span>02</span>Confirm what you know</h2>
+        <p>
+          Select the category, then check the brand and exact model against the device. Check the
+          confirmation box for each fact you verified. Changes clear that confirmation. For a
+          specification, check both its name and its value. Leave unknowns blank.
+        </p>
+        <p>
+          Record visible flaws individually. “No visible defects observed” requires an inspection
+          and a confirmed result with no unresolved or confirmed flaws. Hidden issues may still
+          exist. Name each function and record it as passed,
+          failed or not tested. If the condition conflicts with a confirmed failure or defect,
+          correct the condition and keep the disclosure.
+        </p>
+        <p>
+          List only included items. Add your asking price only if you know it. For comparable
+          prices, enter an amount, currency, date and source, then mark each applicable record
+          comparable and confirmed. Review shows the count, low, median and high by currency. No
+          prices are fetched, converted or estimated. Use whole amounts for JPY, KRW and VND.
+          Other supported currencies allow up to two decimal places.
+        </p>
+        <h2 id="draft"><span>03</span>Review both languages</h2>
+        <p>
+          Open Review and follow a check or omission back to its field. Confirming the final review
+          is a personal reminder. It does not verify the facts for you. Changes reset the review.
+        </p>
+        <p>
+          Switch between English and Chinese inside Draft preview to check both versions without
+          leaving this page. Editing the original wording clears both translations for that
+          fact. Add new translations after checking your changes. Missing translations
+          keep your original words. Check the title, tests, defects and price again before copying.
+        </p>
+        <p>
+          Markdown includes both listings and review notes. JSON also includes your source inputs,
+          even unconfirmed facts and comparison sources. Treat it as private. Save photos
+          separately. You decide what to post and where.
+        </p>
+        <h2 id="cli">Local CLI and MCP</h2>
+        <p>
+          Use Node.js 22 or later in a local
+          <a href="https://github.com/linyuxuanlin/resale-kit">Resale Kit checkout</a>. Text drafts
+          and MCP discovery work without native add-ons. These examples use synthetic data only.
+        </p>
+        <pre><code>node bin/resale-kit.mjs draft public/demo-facts.json
+node bin/resale-kit.mjs draft public/demo-facts.json --format md</code></pre>
+        <p>
+          For photos, install the locked dependencies with optional binaries and enable native
+          add-ons for Sharp. Choose new output names each time.
+        </p>
+        <pre><code>npm ci --include=optional
+node bin/resale-kit.mjs photo public/demo-camera.jpg prepared.jpg --manifest edits.json</code></pre>
+        <p>
+          Configure a local MCP client to run the server over stdio. Replace the path below with the
+          absolute path in your private checkout.
+        </p>
+        <pre><code>{
+  "command": "node",
+  "args": ["/absolute/path/to/resale-kit/bin/mcp.mjs"]
+}</code></pre>
+        <p>
+          Verify that the server identifies itself as <code>resale-kit</code>. Pass a facts object
+          to <code>create_listing_draft</code> or absolute input and output paths to
+          <code>prepare_listing_photo</code>. Check the privacy settings of any client you use.
+        </p>
+        <p>
+          See the <a href="/facts.schema.json">facts schema</a>,
+          <a href="/demo-facts.json">synthetic example</a>,
+          <a href="/ai-tool.json">tool descriptor</a>,
+          <a href="/resale-kit-offline.js">offline ES module</a> and
+          <a href="https://github.com/linyuxuanlin/resale-kit#readme">README</a>.
+        </p>
+      </article>
+      <footer><a href="/en/">Back to workspace</a><a href="/LICENSE" download>MIT license</a></footer>
+    </main>
+  </body>
+</html>

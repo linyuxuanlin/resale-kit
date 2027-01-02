@@ -4,7 +4,13 @@ Prepare honest, bilingual listings for used electronics and cameras. It creates 
 
 ## Browser workspace
 
-Open https://resale-kit.wiki-power.com/ or run `npm ci && npm run build && npm exec vite preview` locally. The workspace supports up to 12 photos, individually adjusted. Data is in memory only, not persisted or uploaded. Reloading loses the session.
+Use the [English workspace](https://resale-kit.wiki-power.com/en/) and [English guide](https://resale-kit.wiki-power.com/en/guide/) or the [Chinese workspace](https://resale-kit.wiki-power.com/) and [Chinese guide](https://resale-kit.wiki-power.com/guide/). To run locally, use `npm ci && npm run build && npm exec vite preview` and open the same paths. Both guides work without JavaScript. The workspaces require JavaScript and photo hashing needs HTTPS or localhost.
+
+Each workspace handles up to 12 photos with individual settings. In English, use “What this shows” to track photos of the item, model, wear and accessories. These temporary tags do not confirm facts or enter exports. The asking price starts blank. English defaults to USD and Chinese to CNY for new entries. Choose the correct currency before confirming.
+
+The browser keeps work in memory only. Reloading or switching workspace routes starts a new session. With work in progress, the demo, clear button and language link ask before discarding it. Change the preview language within a workspace to keep your work. Markdown and JSON include both listings. JSON also contains unconfirmed inputs and source records. Save photos and logs separately. The synthetic demo is bundled into the workspace so even loading the example requires no connection after page load.
+
+Choose a category to start a draft. Editing the original wording clears both translations for that fact and resets its confirmation. Give each function test a name and resolve every reported defect before selecting “No visible defects observed”. Asking prices and comparisons use whole units for JPY, KRW and VND. Other supported currencies allow up to two decimal places.
 
 ## Local command line
 
@@ -37,7 +43,9 @@ See public/facts.schema.json and public/demo-facts.json. Each fact has a value o
 
 ## Honest photo preparation
 
-The app accepts JPEG, PNG and WebP, one image at a time, up to 25 MB and 24 megapixels. Original files are retained. Exported JPEG/PNG removes embedded EXIF, XMP and IPTC metadata by default. The output has an audit manifest with original/output SHA-256, dimensions and disclosed edits.
+The photo processor accepts JPEG, PNG and WebP, one image per operation, up to 25 MB and 24 megapixels. Original files are retained. Exported JPEG/PNG removes embedded EXIF, XMP and IPTC metadata by default. The output has an audit manifest with original/output SHA-256, dimensions and disclosed edits.
+
+The browser checks file signatures against the declared image type. Copies made from the bundled demo JPEG carry a visible synthetic label after all adjustments and a `synthetic` flag in the edit log. The fixture is recognized by its exact SHA-256. This check cannot identify arbitrary synthetic images.
 
 Allowed options:
 
@@ -74,4 +82,18 @@ npm test and npm run build:core. Tests include confirmed/unknown facts, defects,
 
 MIT license.
 
-Browser regression: install Playwright separately or set `PW_PATH` to its module path; `CHROME_PATH` can select Chrome. Start Vite preview on port 18768 and run `node tests/browser.mjs`. Set `TEST_URL` for deployed site.
+### Browser regression
+
+Install Playwright separately or set `PW_PATH` to its module path. Set `CHROME_PATH` to select a Chrome executable. Run against the built files and their actual `_headers` without a server.
+
+```sh
+npm run build
+PW_DIST=1 node tests/browser.mjs
+PW_DIST=1 node tests/browser-en.mjs
+PW_DIST=1 node tests/browser-pages.mjs
+PW_DIST=1 node tests/browser-integrity.mjs
+```
+
+For local HTTP testing, omit `PW_DIST`, run `npm exec vite preview -- --port 18768` and use the same four Node commands. Preview uses the release headers. `TEST_URL` overrides the base URL. On macOS, leave `CHROME_PATH` and `PW_SINGLE_PROCESS` unset to use installed Chrome in normal multiprocess mode. The integrity suite exercises keyboard completion, pending imports, destructive actions and request interception in both languages.
+
+The browser suites use synthetic inputs at 1440, 768, 390 and 320 pixels. They cover both preview languages, confirmation, review links, validation, crop safeguards, original and copy hashes, local-only interactions, and all four routes with JavaScript disabled. Screenshots go to the ignored `playwright-output/` directory.

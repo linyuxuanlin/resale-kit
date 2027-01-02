@@ -787,6 +787,19 @@ legend {
 .draft .synthetic {
   margin: 0 0 10px;
 }
+#draft-start {
+  padding: 18px;
+  background: #f3f7ff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#draft-start p {
+  color: var(--muted);
+  margin: 6px 0 14px;
+}
+#choose-category {
+  color: var(--blue);
+}
 #review {
   color: #864a06;
   border-radius: 7px;
@@ -1197,3 +1210,12 @@ pre {
 
 #grade-hint{margin:6px 0 7px;font-size:12px;line-height:1.5;color:var(--muted)}
 #pending:not(:empty){padding:0 4px;white-space:nowrap}
+
+.guide pre { white-space: pre-wrap; }
+.mast nav a { min-height: 40px; }
+.steps[hidden] { display: none !important; }
+@media (max-width: 460px) {
+  .mast .privacy { display: none; }
+  .mast nav { font-size: 13px; }
+}
+#photo-status.error { color: var(--red); }

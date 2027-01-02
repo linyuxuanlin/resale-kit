@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {validatePhotoOptions,validateDimensions,photoDisclosure,PHOTO_MAX_BYTES,PHOTO_MAX_PIXELS} from './photo-policy.mjs';
+import {validatePhotoOptions,validateDimensions,photoDisclosure,PHOTO_MAX_BYTES,PHOTO_MAX_PIXELS,DEMO_SHA256,DEMO_LABEL,DEMO_NOTICE} from './photo-policy.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export async function processPhoto(input,opts={}){
  if(!(input instanceof Uint8Array)||input.length<1||input.length>PHOTO_MAX_BYTES)throw Error('Photo must be 25 MB or less.');
@@ -20,11 +20,18 @@ export async function processPhoto(input,opts={}){
  let q=sharp(stage,{limitInputPixels:PHOTO_MAX_PIXELS});
  if(p.crop)q=q.extract(p.crop);
  if(p.brightness!==1)q=q.modulate({brightness:p.brightness});
+ const originalSha256=sha(original),synthetic=originalSha256===DEMO_SHA256;
+ const disclosure=photoDisclosure(p);
+ if(synthetic){
+  const label=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${p.outputWidth}" height="48"><rect width="100%" height="48" fill="#162f2a"/><text x="50%" y="32" text-anchor="middle" fill="white" font-family="sans-serif" font-size="24" font-weight="bold">${DEMO_LABEL}</text></svg>`);
+  q=q.composite([{input:label,gravity:'south'}]);
+  disclosure.push(DEMO_NOTICE);
+ }
  q=p.format==='png'?q.png():q.flatten({background:'#ffffff'}).jpeg({quality:90});
  const {data,info}=await q.toBuffer({resolveWithObject:true});
  const outMeta=await sharp(data).metadata();
  if(outMeta.exif||outMeta.iptc||outMeta.xmp)throw Error('Unexpected metadata in export.');
- return {data,manifest:{originalSha256:sha(original),outputSha256:sha(data),original:{width:metadata.width,height:metadata.height,format:metadata.format,bytes:original.length},output:{width:info.width,height:info.height,format:p.format,bytes:data.length},adjustments:p,disclosure:photoDisclosure(p)}};
+ return {data,manifest:{originalSha256,outputSha256:sha(data),original:{width:metadata.width,height:metadata.height,format:metadata.format,bytes:original.length},output:{width:info.width,height:info.height,format:p.format,bytes:data.length},adjustments:p,disclosure,...(synthetic?{synthetic:true}:{})}};
 }
 export async function processPhotoFile(input,output,opts={}){
  if(typeof input!=='string'||typeof output!=='string'||path.resolve(input)===path.resolve(output))throw Error('Output must be a new file separate from original.');

@@ -1,4 +1,8 @@
 export const PHOTO_MAX_BYTES=25*1024*1024,PHOTO_MAX_PIXELS=24_000_000;
+// Recognize the shipped fixture even when selected again under a different filename.
+export const DEMO_SHA256='6cfa37859138214a2b372baa7b3b39edbfb69e3f0a8dc6b5d9273751a6b23265';
+export const DEMO_LABEL='SYNTHETIC DEMO';
+export const DEMO_NOTICE='Synthetic demo illustration. Visible disclosure added after adjustments.';
 export function validatePhotoOptions(opts={},width,height){
  if(!opts||typeof opts!=='object'||Array.isArray(opts))throw Error('Photo options must be an object.');
  const rotate=opts.rotate??0,brightness=opts.brightness??1,format=opts.format??'jpeg';

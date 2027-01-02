@@ -9,6 +9,9 @@
       content="Resale Kit 本地商品草稿、传统照片调整、CLI 与 MCP 使用方法和限制。"
     />
     <link rel="canonical" href="https://resale-kit.wiki-power.com/guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://resale-kit.wiki-power.com/guide/" />
+    <link rel="alternate" hreflang="en" href="https://resale-kit.wiki-power.com/en/guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://resale-kit.wiki-power.com/guide/" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -17,6 +20,7 @@
       <a class="brand" href="/"> <img src="/favicon.svg" width="33" height="33" alt="" />Resale Kit</a>
       <nav>
         <a href="/">返回工作台</a><a href="https://github.com/linyuxuanlin/resale-kit">GitHub ↗</a>
+        <a href="/en/guide/" hreflang="en" lang="en">English</a>
       </nav>
     </header>
     <main class="guide">
@@ -37,7 +41,10 @@
         </p>
         <h2>02 · 确认事实</h2>
         <p>
-          选择类别。填写品牌、型号、成色、规格、测试和配件。只有勾选为确认的事实才进入草稿。未测试的功能应明确标为未测试。已知瑕疵不能省略。中英文表述由卖家提供，缺少译文时保留原文。
+          选择类别后，填写品牌、型号、成色、规格、测试和配件，逐项核实后勾选确认。填写功能名称，未测试的项目请标为未测试。已知瑕疵不能省略。有待核实的瑕疵时，请先检查，暂时不要选择未见瑕疵。
+        </p>
+        <p>
+          修改原文会清除该条信息的中英文译文，需要重新确认。没有译文时，草稿保留原文。标价和可比记录中，日元、韩元和越南盾须填写整数，其他支持的货币最多保留两位小数。
         </p>
         <h2>03 · 审核后自行发布</h2>
         <p>
@@ -46,7 +53,7 @@
         </p>
         <h2>CLI 与 MCP</h2>
         <p>Node.js 22+。开源仓库包含完整接口、测试与本地运行说明。</p>
-        <pre style="white-space: pre-wrap">
+        <pre>
 git clone https://github.com/linyuxuanlin/resale-kit.git
 cd resale-kit
 npm ci
@@ -62,8 +69,7 @@ node bin/resale-kit.mjs --help</pre
         </p>
         <h2>隐私与许可</h2>
         <p>
-          没有账户、跟踪、图像上传或外部生成模型。用户输入仅在当前页面内存中。仅主动导出时保存文件。演示相机是原创合成插画，非真实商品。软件
-          MIT 许可，见仓库。
+          没有账户、跟踪、图像上传或外部生成模型。用户输入仅在当前页面内存中。仅主动导出时保存文件。演示相机是原创合成插画，裁切后生成的副本仍带有合成标识。<a href="/LICENSE" download>下载 MIT 许可</a>。
         </p>
       </article>
       <footer><a href="/">返回工作台 ↗</a><span>Resale Kit</span></footer>

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resale Kit · Bilingual listing drafts for used electronics</title>
+    <meta
+      name="description"
+      content="Inspect original photos, confirm condition and defects, and prepare English and Chinese resale drafts in your browser. No uploads or automatic posting."
+    />
+    <link rel="canonical" href="https://resale-kit.wiki-power.com/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://resale-kit.wiki-power.com/" />
+    <link rel="alternate" hreflang="en" href="https://resale-kit.wiki-power.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://resale-kit.wiki-power.com/" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/english.css" />
+  </head>
+  <body>
+    <svg hidden aria-hidden="true" width="0" height="0">
+      <symbol id="lock" viewBox="0 0 24 24">
+        <path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10 8l6 4-6 4z" />
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="zoom-in" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="M15 15l6 6M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="box" viewBox="0 0 24 24">
+        <path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7 5l9 5" />
+      </symbol>
+      <symbol id="tag" viewBox="0 0 24 24">
+        <path d="M3 3h9l10 10-9 9L3 12Z" />
+        <circle cx="8" cy="8" r="1" />
+      </symbol>
+      <symbol id="focus" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 16l4-9-1 6 5-4" />
+      </symbol>
+      <symbol id="kit" viewBox="0 0 24 24">
+        <path d="M3 5h10v14H3zM17 7V4m4 3V4m-5 3h6v6h-6zM19 13v6h-2" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <a class="brand" href="/en/"
+        ><img src="/favicon.svg" alt="" width="32" height="32" />Resale Kit</a
+      >
+      <span class="privacy"
+        ><svg aria-hidden="true"><use href="#lock" /></svg>Local only<span>
+          · No uploads</span
+        ></span
+      >
+      <nav aria-label="Help and language">
+        <a href="/en/guide/" target="_blank" rel="noopener"
+          ><svg aria-hidden="true"><use href="#book" /></svg>Guide</a
+        >
+        <a lang="zh-CN" hreflang="zh-CN" href="/" title="Open a fresh Chinese workspace">中文</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Listing workspace</h1>
+          <p id="mode" role="status">
+            Create English and Chinese drafts locally. No uploads or automatic posting.
+          </p>
+        </div>
+        <div class="actions" hidden>
+          <button id="demo">
+            <svg aria-hidden="true"><use href="#play" /></svg>Try a demo
+          </button>
+          <button id="reset" aria-label="Clear workspace">
+            <svg aria-hidden="true"><use href="#trash" /></svg>Clear
+          </button>
+        </div>
+      </section>
+      <noscript
+        >This workspace needs JavaScript to open photos and create drafts. No files have been read.
+        <a href="/en/guide/">Read the guide for local CLI and MCP options.</a></noscript
+      >
+      <nav hidden class="steps" aria-label="Jump to section">
+        <a href="#photos" aria-current="location">Photos <span id="photo-total"></span></a>
+        <a href="#facts">Facts</a>
+        <a href="#draft">Draft <span id="pending"></span></a>
+      </nav>
+      <div class="workspace" hidden>
+        <section class="panel photos" id="photos" tabindex="-1" aria-labelledby="photos-title">
+          <div class="panel-head">
+            <h2 id="photos-title"><span>01</span>Item photos</h2>
+            <span id="count"></span>
+          </div>
+          <div id="drop">
+            <label for="photo-file" id="empty">
+              <img src="/contact-sheet.svg" width="320" height="160" alt="" />
+              <strong class="primary"
+                ><svg aria-hidden="true"><use href="#plus" /></svg>Choose photos</strong
+              >
+              <span>or drop original files here</span>
+              <small id="photo-limits"
+                >JPEG, PNG or WebP · Up to 25&nbsp;MB and 24&nbsp;MP each</small
+              >
+            </label>
+            <input
+              type="file"
+              id="photo-file"
+              aria-describedby="photo-limits"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              aria-label="Choose photos"
+              class="sr-only"
+            />
+            <div id="gallery" hidden>
+              <div class="compare">
+                <figure>
+                  <button id="open-original" aria-label="Enlarge original">
+                    <img id="original" alt="Original photo" />
+                  </button>
+                  <figcaption>
+                    Original <svg aria-hidden="true"><use href="#zoom-in" /></svg>
+                  </figcaption>
+                </figure>
+                <figure id="output" hidden>
+                  <button id="open-prepared" aria-label="Enlarge prepared copy">
+                    <img id="prepared" alt="Prepared copy" />
+                  </button>
+                  <figcaption>
+                    Copy <svg aria-hidden="true"><use href="#zoom-in" /></svg>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="file-line">
+                <span id="photo-name"></span><span id="dimensions"></span>
+              </div>
+              <div class="film">
+                <div id="tray" role="group" aria-label="Select a photo"></div>
+                <label id="more" for="photo-file"
+                  ><svg aria-hidden="true"><use href="#plus" /></svg>Add</label
+                >
+              </div>
+              <label class="shot"
+                >What this shows<select id="shot">
+                  <option value="">Optional</option>
+                  <option value="views">Overall view</option>
+                  <option value="label">Model label</option>
+                  <option value="wear">Wear or damage</option>
+                  <option value="items">Included items</option>
+                </select></label
+              >
+            </div>
+          </div>
+          <div id="import-status" class="hint" role="status"></div>
+          <div id="file-error" role="alert"></div>
+          <div id="photo-tools" hidden>
+            <h3>Prepare a copy</h3>
+            <div class="pair">
+              <label
+                >Rotation<select id="rotate">
+                  <option value="0">0°</option>
+                  <option value="90">90°</option>
+                  <option value="180">180°</option>
+                  <option value="270">270°</option>
+                </select></label
+              >
+              <label
+                >File type<select id="format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Global brightness <output id="bright-value" for="brightness">1.00</output
+              ><input
+                type="range"
+                min="0.85"
+                max="1.15"
+                step="0.01"
+                value="1"
+                id="brightness"
+                aria-label="Global brightness"
+            /></label>
+            <details id="crop-options">
+              <summary>Crop a copy</summary>
+              <p class="hint">
+                Use whole pixels after rotation. Keep at least 60% of the image. Check for missing
+                details before sharing.
+              </p>
+              <label class="check"><input id="crop" type="checkbox" />Enable crop</label>
+              <div class="pair">
+                <label>Left<input type="number" id="left" min="0" value="0" /></label
+                ><label>Top<input type="number" id="top" min="0" value="0" /></label>
+                <label>Width<input type="number" id="width" min="1" /></label
+                ><label>Height<input type="number" id="height" min="1" /></label>
+              </div>
+              <p id="crop-size" class="hint" role="status"></p>
+              <label class="check"
+                ><input type="checkbox" id="crop-confirmed" />All defects and included items stay
+                visible in this crop.</label
+              >
+            </details>
+            <button class="primary" id="prepare">Prepare copy</button>
+            <div id="photo-status" role="status" aria-atomic="true" class="hint"></div>
+            <div class="actions">
+              <button id="save-original">Save original</button
+              ><button id="save-photo" disabled>Save copy</button
+              ><button id="save-manifest" disabled>Save edit log</button
+              ><button id="remove-photo">Remove</button>
+            </div>
+          </div>
+          <details id="tips" open>
+            <summary>Photos to collect</summary>
+            <ul>
+              <li>
+                <svg aria-hidden="true"><use href="#box" /></svg>
+                <div><b>Overall view</b>Show the front, back and sides.</div>
+                <span data-shot="views"></span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#tag" /></svg>
+                <div><b>Model label</b>Keep serial numbers out of frame.</div>
+                <span data-shot="label"></span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#focus" /></svg>
+                <div><b>Wear or damage</b>Get close to each scratch or dent.</div>
+                <span data-shot="wear"></span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#kit" /></svg>
+                <div><b>Included items</b>Lay out everything the buyer gets.</div>
+                <span data-shot="items"></span>
+              </li>
+            </ul>
+          </details>
+          <p class="notice">
+            <svg aria-hidden="true"><use href="#lock" /></svg>Originals stay on your device. Copies
+            strip metadata. Check for faces, addresses and other visible private details.
+          </p>
+        </section>
+        <section class="panel facts" id="facts" tabindex="-1" aria-labelledby="facts-title">
+          <div class="panel-head">
+            <h2 id="facts-title"><span>02</span>Item facts</h2>
+            <span id="fact-count" role="status"></span>
+          </div>
+          <form id="facts-form" autocomplete="off" novalidate>
+            <p class="hint">
+              Select the category, then confirm each fact. Editing the original clears its translations and confirmation.
+            </p>
+            <label>Category<select id="category" required></select></label>
+            <div class="pair" id="identity"></div>
+            <div id="grade">
+              <label>Condition<select id="condition" aria-describedby="grade-hint"></select></label>
+              <p class="hint" id="grade-hint"></p>
+              <label class="check"
+                ><input id="condition-confirmed" type="checkbox" />Confirm condition</label
+              >
+            </div>
+            <details class="group" id="defects">
+              <summary>Visible defects<span></span></summary>
+              <p class="hint">
+                Check the whole item first. Describe each flaw and keep close-ups with the original
+                photos.
+              </p>
+              <label class="check"
+                ><input id="inspected" type="checkbox" />I inspected the item</label
+              >
+              <label
+                >Inspection result<select id="assessment">
+                  <option value="unknown">Unconfirmed</option>
+                  <option value="known">Known defects</option>
+                  <option value="none_seen">No visible defects observed</option>
+                </select></label
+              >
+              <label class="check"
+                ><input id="defect-confirmed" type="checkbox" />Confirm inspection result</label
+              >
+            </details>
+            <details class="group" id="functions">
+              <summary>Function tests<span></span></summary>
+              <p class="hint">
+                Record failures as well as passes. Mark anything you skipped as untested.
+              </p>
+            </details>
+            <details class="group" id="specs">
+              <summary>Specifications<span></span></summary>
+              <p class="hint">
+                Confirm both the name and value. A photo alone cannot verify internal hardware.
+              </p>
+            </details>
+            <details class="group" id="accessories">
+              <summary>Included items<span></span></summary>
+              <p class="hint">List only what comes with this item.</p>
+            </details>
+            <details class="group" id="note-group">
+              <summary>Seller notes<span></span></summary>
+              <div id="notes"></div>
+            </details>
+            <details class="group" id="pricing">
+              <summary>Price &amp; comparisons<span></span></summary>
+              <fieldset>
+                <legend>Your asking price</legend>
+                <div class="pair">
+                  <label
+                    >Amount<input
+                      id="price"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="Unset" /></label
+                  ><label>Currency<select id="currency"></select></label>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" id="price-confirmed" />Confirm asking price</label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Comparable prices</legend>
+                <p class="hint">
+                  Enter prices you observed. The review shows a summary by currency for confirmed
+                  comparable items only. No valuation or conversion.
+                </p>
+                <div id="market"></div>
+                <button class="add" type="button" data-add="market">+ Add comparison</button>
+              </fieldset>
+            </details>
+            <div id="input-error" role="alert"></div>
+          </form>
+        </section>
+        <section class="panel draft" id="draft" tabindex="-1" aria-labelledby="draft-title">
+          <div class="panel-head">
+            <h2 id="draft-title"><span>03</span>Draft preview</h2>
+          </div>
+          <div class="tabs" role="group" aria-label="Listing language">
+            <button id="en" aria-pressed="true">English</button
+            ><button id="zh" aria-pressed="false" lang="zh-CN">中文</button>
+          </div>
+          <p class="synthetic" hidden>Synthetic demo · Fictional item</p>
+          <div id="draft-start">
+            <b>Start with the item category</b>
+            <p>Both drafts will appear here. Confirm details as you check the item, then review each language before copying.</p>
+            <button id="choose-category">Choose a category</button>
+          </div>
+          <div id="draft-error" role="alert" hidden></div>
+          <details id="review">
+            <summary><b>Review</b><span id="review-count"></span></summary>
+            <ul id="review-list"></ul>
+            <div id="market-summary"></div>
+            <label class="check"
+              ><input type="checkbox" id="reviewed" />I checked the facts, photos and
+              defects.</label
+            >
+          </details>
+          <div id="draft-preview">
+            <div class="copy-line">
+              Title<button id="copy-title">
+                <svg aria-hidden="true"><use href="#copy" /></svg>Copy title
+              </button>
+            </div>
+            <h3 id="title"></h3>
+            <div class="copy-line">
+              Description<button id="copy-description">
+                <svg aria-hidden="true"><use href="#copy" /></svg>Copy text
+              </button>
+            </div>
+            <div id="description"></div>
+            <p id="translation" class="hint"></p>
+          </div>
+          <div id="draft-status" role="status"></div>
+          <div class="actions export">
+            <button class="primary" id="save-md">
+              <svg aria-hidden="true"><use href="#download" /></svg>Markdown</button
+            ><button id="save-json">
+              <svg aria-hidden="true"><use href="#download" /></svg>JSON
+            </button>
+          </div>
+          <p class="hint">
+            Both files contain both languages. JSON also contains unconfirmed inputs. Review before
+            posting manually.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <span
+          >Nothing is uploaded. Refreshing or changing workspace language clears this session.</span
+        ><a href="/en/guide/" target="_blank" rel="noopener">Guide, CLI &amp; MCP ↗</a>
+      </footer>
+    </main>
+    <dialog id="viewer" aria-labelledby="viewer-label">
+      <form method="dialog">
+        <strong id="viewer-label"></strong><button type="button" id="zoom">Actual size</button
+        ><button>Close</button>
+      </form>
+      <div tabindex="0" aria-label="Photo detail"><img alt="Photo detail" /></div>
+    </dialog>
+    <script type="module" src="/src/app.mjs"></script>
+  </body>
+</html>

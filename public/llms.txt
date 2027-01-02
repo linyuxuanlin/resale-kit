@@ -2,6 +2,8 @@
 Local-first fact-confirmed bilingual second-hand electronics listing draft and traditional photo preparation. No uploading, automated valuation, AI image generation or posting. Explicit confirmation gates facts and crop; a draft requires human review. Original photos retained in session only.
 - [Workspace](https://resale-kit.wiki-power.com/)
 - [Guide](https://resale-kit.wiki-power.com/guide/)
+- [English workspace](https://resale-kit.wiki-power.com/en/)
+- [English guide](https://resale-kit.wiki-power.com/en/guide/)
 - [Tool manifest](https://resale-kit.wiki-power.com/ai-tool.json)
 - [Input schema](https://resale-kit.wiki-power.com/facts.schema.json)
 - [Source and CLI/MCP documentation](https://github.com/linyuxuanlin/resale-kit)

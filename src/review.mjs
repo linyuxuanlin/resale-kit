@@ -40,15 +40,35 @@ const fields = new Map([
   ['function test', ['functions', '功能测试']],
   ['unconfirmed defect', ['defects', '待确认瑕疵']],
 ]);
-export function reviewItems({ todo, omitted, required }) {
+export function reviewItems({ todo, omitted, required }, locale = 'zh', rowNumbers = {}) {
+  // Exports refer to compacted facts. Live UI instead refers to original visible rows.
+  const visibleNumber = (group, index) => String(rowNumbers[group]?.[Number(index) - 1] ?? index);
+
   const prompt = (message) => {
     const defect = /^Inspect and confirm possible defect (\d+) before publishing$/.exec(message);
-    if (defect) return ['defects', '核实可能存在的瑕疵 ' + defect[1]];
+    if (defect) message = 'Inspect and confirm possible defect ' + visibleNumber('defects', defect[1]) + ' before publishing';
+    if (locale === 'en') {
+      const target = defect ? 'defects' : (prompts.get(message)?.[0] ?? 'facts');
+      const label = {
+        'brand not confirmed': 'Confirm the brand',
+        'model not confirmed': 'Confirm the model',
+        'Confirm what is included; no accessories assumed': 'Check which items are included',
+        'Reconcile high condition grade with confirmed defects; keep defects disclosed':
+          'Check the condition against disclosed defects. Keep the defects listed.',
+        'Reconcile condition grade with failed function tests; keep failures disclosed':
+          'Check the condition against failed tests. Keep the failures listed.',
+      }[message];
+      return [target, label ?? message];
+    }
+    if (defect) return ['defects', '核实可能存在的瑕疵 ' + visibleNumber('defects', defect[1])];
     return prompts.get(message) ?? ['facts', message];
   };
   const omission = (key) => {
     const name = key.replace(/ \d+$/, '');
     const [target, label] = fields.get(name) ?? ['facts', name];
+    const index = / (\d+)$/.exec(key);
+    if (index) key = name + ' ' + visibleNumber(target, index[1]);
+    if (locale === 'en') return [target, 'Omitted from listing: ' + key];
     return [target, '未纳入草稿：' + label + key.slice(name.length)];
   };
   return [...todo.map(prompt), ...omitted.map(omission), ...required.map(prompt)];
